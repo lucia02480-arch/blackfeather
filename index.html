@@ -1,0 +1,683 @@
+# blackfeather<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>BLACKFEATHER | Roster</title>
+
+  <style>
+    :root{
+      --bg:#070708;
+      --panel:#0e0e10;
+      --panel2:#121216;
+      --text:#f2f2f2;
+      --muted:#b5b5b5;
+      --line:#26262a;
+      --accent:#e66d81;
+      --ok:#63ff9a;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.45);
+      --r: 22px;
+      --serif: ui-serif, "Noto Serif KR", "Apple SD Gothic Neo", "Nanum Myeongjo", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --max: 1100px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:var(--sans);
+      background:
+        radial-gradient(1200px 700px at 70% -10%, rgba(230,109,129,.12), transparent 60%),
+        radial-gradient(900px 700px at 10% 10%, rgba(99,255,154,.06), transparent 60%),
+        radial-gradient(1200px 900px at 30% 110%, rgba(230,109,129,.08), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button{ font:inherit; color:inherit; }
+
+    .wrap{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* Top */
+    .top{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(7,7,8,.80), rgba(7,7,8,.35));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; flex-direction:column;
+      gap:4px;
+      min-width: 180px;
+    }
+    .brand h1{
+      margin:0;
+      font-family:var(--serif);
+      font-size: 14px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      opacity:.95;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      color:rgba(243,243,243,.62);
+    }
+
+    .tools{
+      display:flex; gap:10px; align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .search{
+      display:flex; align-items:center; gap:10px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      padding: 10px 12px;
+      min-width: min(420px, 60vw);
+    }
+    .search input{
+      width:100%;
+      border:none;
+      outline:none;
+      background: transparent;
+      color: rgba(243,243,243,.88);
+      font-size: 13px;
+    }
+    .search input::placeholder{ color: rgba(243,243,243,.45); }
+    .chipBtn{
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 10px 12px;
+      cursor:pointer;
+      font-size: 13px;
+      color: rgba(243,243,243,.78);
+      transition:.18s ease;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .chipBtn:hover{ transform: translateY(-1px); border-color: rgba(230,109,129,.45); }
+    .chipBtn.active{
+      border-color: rgba(230,109,129,.60);
+      background: rgba(230,109,129,.10);
+      color: rgba(243,243,243,.90);
+    }
+
+    /* Page */
+    .hero{
+      padding: 34px 0 18px;
+    }
+    .hero h2{
+      margin:0 0 10px;
+      font-family:var(--serif);
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing:.04em;
+    }
+    .hero p{
+      margin:0;
+      color: rgba(243,243,243,.66);
+      line-height: 1.8;
+      font-size: 13px;
+      max-width: 72ch;
+    }
+
+    /* Cards grid */
+    .grid{
+      padding: 18px 0 48px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 6;
+      border-radius: var(--r);
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+      min-height: 260px;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 260px at 15% 0%, rgba(230,109,129,.14), transparent 60%),
+        radial-gradient(520px 260px at 85% 25%, rgba(99,255,154,.06), transparent 60%);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .inner{ position:relative; padding: 18px; display:grid; gap: 12px; }
+
+    .topRow{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .name{
+      display:grid; gap:4px;
+      min-width:0;
+    }
+    .name strong{
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing:.03em;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .name small{
+      color: rgba(243,243,243,.62);
+      font-size: 12px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .pills{
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .pill{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      color: rgba(243,243,243,.70);
+      white-space:nowrap;
+    }
+    .pill.rank{
+      border-color: rgba(230,109,129,.38);
+      background: rgba(230,109,129,.09);
+      color: rgba(243,243,243,.85);
+    }
+
+    .desc{
+      margin:0;
+      color: rgba(243,243,243,.78);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .tags{
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.74);
+    }
+
+    details{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top: 10px;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      user-select:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      color: rgba(243,243,243,.75);
+      font-size: 13px;
+      padding: 6px 2px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      width:26px; height:26px;
+      display:grid; place-items:center;
+      border-radius: 10px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      font-family: var(--mono);
+      font-weight:800;
+      opacity:.85;
+      transition:.2s ease;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+
+    .detailGrid{
+      margin-top: 10px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .box{
+      border:1px solid rgba(255,255,255,.06);
+      background: rgba(0,0,0,.14);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .box h4{
+      margin:0 0 8px;
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      font-family: var(--serif);
+      color: rgba(243,243,243,.82);
+    }
+    .box ul{
+      margin:0;
+      padding-left: 16px;
+      color: rgba(243,243,243,.70);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .box li{ margin: 6px 0; }
+
+    .empty{
+      grid-column: 1 / -1;
+      border:1px dashed rgba(255,255,255,.16);
+      border-radius: var(--r);
+      padding: 18px;
+      color: rgba(243,243,243,.65);
+      background: rgba(255,255,255,.02);
+    }
+
+    footer{
+      border-top:1px solid rgba(255,255,255,.06);
+      padding: 18px 0 34px;
+      color: rgba(243,243,243,.52);
+    }
+    footer small{ font-family: var(--mono); letter-spacing:.06em; }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .search{ min-width: 0; width: 100%; }
+      .tools{ width: 100%; justify-content:flex-start; }
+      .nav{ flex-wrap:wrap; }
+      .card{ grid-column: span 12; }
+      .detailGrid{ grid-template-columns: 1fr; }
+      .wrap{ width:min(var(--max), calc(100% - 28px)); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <div class="brand">
+        <h1>BLACKFEATHER</h1>
+        <p>Roster / Character Index</p>
+      </div>
+
+      <div class="tools">
+        <div class="search" role="search" aria-label="캐릭터 검색">
+          <span style="font-family:var(--mono); color:rgba(243,243,243,.55); font-size:12px;">SEARCH</span>
+          <input id="q" type="text" placeholder="이름, 역할, 키워드로 검색 (예: 탱커, 사슬, 통제)" autocomplete="off" />
+        </div>
+
+        <button class="chipBtn active" data-filter="all">전체</button>
+        <button class="chipBtn" data-filter="front">전면</button>
+        <button class="chipBtn" data-filter="control">제어</button>
+        <button class="chipBtn" data-filter="support">보조</button>
+        <button class="chipBtn" data-filter="tank">탱커</button>
+        <button class="chipBtn" data-filter="command">지휘</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h2>블랙페더</h2>
+      <p>
+        각 카드의 “세부 정보”를 열면 말투/전투방식/약점을 확인할 수 있습니다.
+      </p>
+    </section>
+
+    <section class="grid" id="grid">
+
+      <!-- 카르넬 -->
+      <article class="card" data-name="카르넬 로웨인" data-role="전면 전투 돌파 처형 대검" data-tags="front">
+        <div class="inner">
+          <div class="topRow">
+            <div class="name">
+              <strong>카르넬 로웨인</strong>
+              <small>27 · A급 · 전면 전투(돌파/처형)</small>
+            </div>
+            <div class="pills">
+              <span class="pill rank">RANK A</span>
+              <span class="pill">한손 대검</span>
+              <span class="pill">흑발 · 회색눈</span>
+            </div>
+          </div>
+
+          <p class="desc">
+            냉소와 독설, 불신과 통제를 무기로 삼는다. “정의”를 혐오하고 “효율”만 신봉.
+            실패는 원인 분석이 아니라 <b>대상 지정</b>으로 처리되는 경향이 있다.
+          </p>
+
+          <div class="tags">
+            <span class="tag">냉소</span>
+            <span class="tag">독설</span>
+            <span class="tag">불신</span>
+            <span class="tag">통제 욕구</span>
+            <span class="tag">거리 확보</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>세부 정보</span>
+              <span class="chev">˅</span>
+            </summary>
+
+            <div class="detailGrid">
+              <div class="box">
+                <h4>말투/습관</h4>
+                <ul>
+                  <li>질문을 거의 하지 않거나, 질문처럼 보이는 비난만 함</li>
+                  <li>칭찬도 조롱 섞인 구조로 말함</li>
+                  <li>전투 전 말 많아짐 / 전투 중 말 최소화</li>
+                </ul>
+              </div>
+              <div class="box">
+                <h4>전투방식/약점</h4>
+                <ul>
+                  <li>첫 충돌 강제 개시 → 적 진형 축 파괴</li>
+                  <li>반격 유도 → 받아치며 근거리 종결</li>
+                  <li>약점: 원거리 견제, 다수 분산전(좁은 지형 선호)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 레이븐 -->
+      <article class="card" data-name="레이븐 하르트" data-role="전장 제어 포획 암습 사슬낫 사슬" data-tags="control">
+        <div class="inner">
+          <div class="topRow">
+            <div class="name">
+              <strong>레이븐 하르트</strong>
+              <small>26 · A급 · 전장 제어/포획/암습</small>
+            </div>
+            <div class="pills">
+              <span class="pill rank">RANK A</span>
+              <span class="pill">사슬낫</span>
+              <span class="pill">경량복 · 사슬장식</span>
+            </div>
+          </div>
+
+          <p class="desc">
+            장난과 거래로 상황을 조작한다. 사람을 이름이 아니라 용도/하자/가격표로 기억하며,
+            약점은 ‘찾는’ 게 아니라 <b>만들어</b> 잡는 편이다.
+          </p>
+
+          <div class="tags">
+            <span class="tag">장난</span>
+            <span class="tag">거래</span>
+            <span class="tag">평가</span>
+            <span class="tag">유희적 잔혹함</span>
+            <span class="tag">책임 회피</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>세부 정보</span>
+              <span class="chev">˅</span>
+            </summary>
+
+            <div class="detailGrid">
+              <div class="box">
+                <h4>말투/습관</h4>
+                <ul>
+                  <li>모든 문장에 조건을 붙임(“대신…”, “그러면…”) </li>
+                  <li>농담으로 긴장 풀고 타이밍 맞춰 이득 회수</li>
+                  <li>위험할수록 텐션 상승/말이 가벼워짐</li>
+                </ul>
+              </div>
+              <div class="box">
+                <h4>전투방식/약점</h4>
+                <ul>
+                  <li>사슬 길이로 안전거리 강제 → 균형 붕괴/동선 고정</li>
+                  <li>포획 선호(정보/협박/거래 가치 확보)</li>
+                  <li>약점: 좁은 실내/걸림 지형, 사슬 단절 리스크</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 모르 -->
+      <article class="card" data-name="모르 단테" data-role="디버프 봉쇄 보조 응급처치 주술 흑서" data-tags="support">
+        <div class="inner">
+          <div class="topRow">
+            <div class="name">
+              <strong>모르 단테</strong>
+              <small>30 · B급 · 디버프·봉쇄/전장 보조/응급처치</small>
+            </div>
+            <div class="pills">
+              <span class="pill">RANK B</span>
+              <span class="pill">흑서(주술서)</span>
+              <span class="pill">백발 · 단안경</span>
+            </div>
+          </div>
+
+          <p class="desc">
+            공손하고 부드러운 표현으로도 칼같은 결론을 내린다.
+            직접 강자가 아니기에 강자를 <b>조정</b>하는 방식으로 생존하며, 조건을 만들어 승률을 ‘조작’한다.
+          </p>
+
+          <div class="tags">
+            <span class="tag">공손</span>
+            <span class="tag">냉정</span>
+            <span class="tag">계산</span>
+            <span class="tag">절제된 경멸</span>
+            <span class="tag">실용주의</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>세부 정보</span>
+              <span class="chev">˅</span>
+            </summary>
+
+            <div class="detailGrid">
+              <div class="box">
+                <h4>말투/습관</h4>
+                <ul>
+                  <li>존댓말/부드러운 표현 + 내용은 칼같음</li>
+                  <li>반박을 “비용”으로 환산해 압박</li>
+                  <li>준비가 끝나면 태도가 더 오만해짐</li>
+                </ul>
+              </div>
+              <div class="box">
+                <h4>전투방식/약점</h4>
+                <ul>
+                  <li>감각 저하/경련/시야 왜곡으로 전투 붕괴</li>
+                  <li>문장 각인으로 도주/추격 봉쇄</li>
+                  <li>약점: 준비 끊기면 급격히 약해짐(파훼 취약)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 칼렉 -->
+      <article class="card" data-name="칼렉 그레이" data-role="메인탱커 진형 유지 요격 호위 방패 타워 실드" data-tags="tank">
+        <div class="inner">
+          <div class="topRow">
+            <div class="name">
+              <strong>칼렉 그레이</strong>
+              <small>33 · S급 · 메인탱커/진형 유지/요격·호위</small>
+            </div>
+            <div class="pills">
+              <span class="pill rank">RANK S</span>
+              <span class="pill">타워 실드</span>
+              <span class="pill">중갑 · 거구</span>
+            </div>
+          </div>
+
+          <p class="desc">
+            말이 적은 이유는 ‘누르는 방식’이 더 빠르기 때문.
+            위험을 줄이기보다 위험을 <b>형태로 가둬</b> 통제한다. 규칙이 흔들리면 타협보다 처분 쪽으로 기운다.
+          </p>
+
+          <div class="tags">
+            <span class="tag">무심</span>
+            <span class="tag">건조</span>
+            <span class="tag">단호</span>
+            <span class="tag">규율 강박</span>
+            <span class="tag">냉혹한 실용</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>세부 정보</span>
+              <span class="chev">˅</span>
+            </summary>
+
+            <div class="detailGrid">
+              <div class="box">
+                <h4>말투/습관</h4>
+                <ul>
+                  <li>단문 지시/감정어 최소화</li>
+                  <li>가능/불가능 즉시 판정, 그 외는 듣지 않음</li>
+                  <li>전투 후 더 차가워짐(풀리면 인간성 상승 타입 아님)</li>
+                </ul>
+              </div>
+              <div class="box">
+                <h4>전투방식/약점</h4>
+                <ul>
+                  <li>벽 세우기: 시야·동선·사선 차단 → 강제 진형 생성</li>
+                  <li>가드 고정: 중요한 대상 이동을 방패 뒤로 제한</li>
+                  <li>약점: 측후방 다방향 난전(좁히는 전장 선호)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 폴 -->
+      <article class="card" data-name="폴 로젠크" data-role="현장 지휘 근접 제압 구속 건틀릿 유도 기만" data-tags="command">
+        <div class="inner">
+          <div class="topRow">
+            <div class="name">
+              <strong>폴 로젠크</strong>
+              <small>28 · A급 · 현장 지휘/근접 제압·구속</small>
+            </div>
+            <div class="pills">
+              <span class="pill rank">RANK A</span>
+              <span class="pill">인장 건틀릿</span>
+              <span class="pill">정장형 전투복</span>
+            </div>
+          </div>
+
+          <p class="desc">
+            우아하고 교활하게 설계한다. 직접 위협하지 않고도 상대가 무너지는 선택을 하게 만들며,
+            적보다 뜻대로 안 움직이는 아군을 더 싫어한다.
+          </p>
+
+          <div class="tags">
+            <span class="tag">우아</span>
+            <span class="tag">설계</span>
+            <span class="tag">유도</span>
+            <span class="tag">기만</span>
+            <span class="tag">통제</span>
+          </div>
+
+          <details>
+            <summary>
+              <span>세부 정보</span>
+              <span class="chev">˅</span>
+            </summary>
+
+            <div class="detailGrid">
+              <div class="box">
+                <h4>말투/습관</h4>
+                <ul>
+                  <li>선택지 여러 개를 주는 척하지만 결론은 하나로 유도</li>
+                  <li>친절한 말로 자존심을 건드려 반응을 트리거로 사용</li>
+                  <li>팀 내부에 경쟁 구조를 심어 성과를 끌어올림</li>
+                </ul>
+              </div>
+              <div class="box">
+                <h4>전투방식/약점</h4>
+                <ul>
+                  <li>파링·흘리기 후 관절 라인 선점(무기 각도 무력화)</li>
+                  <li>잡기/고정/꺾기로 움직임 봉쇄 → 처형각 유도</li>
+                  <li>약점: 개활지·난전(묶을 지형 부족), 장비 소모 누적</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <div class="empty" id="empty" style="display:none;">
+        검색/필터 결과가 없습니다. (다른 키워드로 시도해보세요)
+      </div>
+    </section>
+
+    <footer>
+      <small>BLACKFEATHER · Roster Index</small>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (s, el=document) => el.querySelector(s);
+      const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+      const q = $('#q');
+      const chips = $$('.chipBtn');
+      const cards = $$('.card');
+      const empty = $('#empty');
+
+      let activeFilter = 'all';
+
+      function norm(s){
+        return (s || '').toLowerCase().replace(/\s+/g,' ').trim();
+      }
+
+      function apply(){
+        const text = norm(q.value);
+        let shown = 0;
+
+        cards.forEach(card => {
+          const tags = norm(card.dataset.tags);
+          const hay = norm(card.dataset.name + ' ' + card.dataset.role);
+
+          const okFilter = (activeFilter === 'all') || tags.includes(activeFilter);
+          const okSearch = !text || hay.includes(text);
+
+          const ok = okFilter && okSearch;
+          card.style.display = ok ? '' : 'none';
+          if(ok) shown++;
+        });
+
+        empty.style.display = shown ? 'none' : '';
+      }
+
+      chips.forEach(btn => {
+        btn.addEventListener('click', () => {
+          chips.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          apply();
+        });
+      });
+
+      q.addEventListener('input', apply);
+
+      // initial
+      apply();
+    })();
+  </script>
+</body>
+</html>
